@@ -5,3 +5,9 @@ AI Expense Tracker keeps tracks of your expenses. It can extract expense info fr
 Manually tracking everyday purchases—especially long, itemized superstore receipts—is tedious, time-consuming, and prone to human error.
 
 AI Expense Tracker solves this friction by turning a simple photo or digital receipt into structured financial data instantly, allowing users to effortlessly stay on top of their spending without the administrative headache.
+
+## Tech Stack:
++ Python
++ Langchain
++ Google Gemini
++ Sqlite
