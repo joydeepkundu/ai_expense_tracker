@@ -27,7 +27,7 @@ Python files, requirements.txt.
 
 ```text
 ai_expense_tracker/
-├── .env                  # Template for environment variables (API keys)
+├── .env                  # File for environment variables (API keys)
 ├── .gitignore            # Files and directories ignored by Git
 ├── README.md             # Project documentation and setup guide
 ├── requirements.txt      # Python dependencies
