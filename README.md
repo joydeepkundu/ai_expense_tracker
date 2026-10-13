@@ -11,3 +11,10 @@ AI Expense Tracker solves this friction by turning a simple photo or digital rec
 + Langchain
 + Google Gemini
 + Sqlite
++ Streamlit
++ Git
+
+## Pre-requisite:
++ Python3.12
++ Google Gemini API Key
++ Git
