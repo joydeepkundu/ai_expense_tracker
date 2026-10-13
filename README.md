@@ -7,20 +7,35 @@ Manually tracking everyday purchases—especially long, itemized superstore rece
 AI Expense Tracker solves this friction by turning a simple photo or digital receipt into structured financial data instantly, allowing users to effortlessly stay on top of their spending without the administrative headache.
 
 ## Tech Stack:
-+ Python
-+ Langchain
-+ Google Gemini
-+ Sqlite
-+ Streamlit
-+ Git
++ Python 3.12
++ Orchestration : Langchain
++ LLM : Google Gemini
++ Database : Sqlite
++ UI : Streamlit
++ Version Control : Git
 
 ## Pre-requisite:
 + Python3.12
 + Google Gemini API Key
++ Tavily API Key
 + Git
 
 ### Project Artifacts:
 Python files, requirements.txt.
+
+## Project Structure
+
+```text
+ai_expense_tracker/
+├── .env                  # Template for environment variables (API keys)
+├── .gitignore            # Files and directories ignored by Git
+├── README.md             # Project documentation and setup guide
+├── requirements.txt      # Python dependencies
+├── app.py                # Streamlit UI and dashboard application
+├── db.py                 # SQLite database initialization and query helpers
+├── process_receipt.py    # Receipt parsing and LLM orchestration logic
+└── receipts.db           # SQLite database file (auto-generated)
+```
 
 ### Run from local:
 + Clone the repo
@@ -31,7 +46,12 @@ Python files, requirements.txt.
 ```
     pip install -r requirements.txt
 ```
-+ Execute the app.py notebook cells.
++ Create a `.env` file in the project root to add API keys
 ```
-streamlit run app.py
+    GEMINI_API_KEY=YOUR_GEMINI_API_KEY
+    TAVILY_API_KEY=YOUR_TAVILY_API_KEY
+```
++ Execute the app.py.
+```
+    streamlit run app.py
 ```
