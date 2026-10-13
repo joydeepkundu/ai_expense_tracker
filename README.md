@@ -18,3 +18,20 @@ AI Expense Tracker solves this friction by turning a simple photo or digital rec
 + Python3.12
 + Google Gemini API Key
 + Git
+
+### Project Artifacts:
+Python files, requirements.txt.
+
+### Run from local:
++ Clone the repo
+```
+    git clone https://github.com/joydeepkundu/ai_expense_tracker.git
+```
++ Install the dependencies from requirements.txt
+```
+    pip install -r requirements.txt
+```
++ Execute the app.py notebook cells.
+```
+streamlit run app.py
+```
