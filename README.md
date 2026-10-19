@@ -55,3 +55,12 @@ ai_expense_tracker/
 ```
     streamlit run app.py
 ```
+
+### Demo Video:
+
+[Expense_Tracker_JoydeepKundu.webm](https://github.com/user-attachments/assets/ee20618e-1bfc-4903-9e99-27b7da77d275)
+
+
+
+
+
