@@ -18,18 +18,6 @@ class ReceiptDB(Base):
     tax_amount = Column(Float)
     currency = Column(String)
     category = Column(String) 
-    # Relationship to items
-    items = relationship("ItemDB", back_populates="receipt")
-
-class ItemDB(Base):
-    __tablename__ = 'items'
-    id = Column(Integer, primary_key=True)
-    receipt_id = Column(Integer, ForeignKey('receipts.id'))
-    item_name = Column(String)
-    item_quantity = Column(Integer)
-    item_price = Column(Float)
-    total_item_price = Column(Float)
-    receipt = relationship("ReceiptDB", back_populates="items")
 
 # Setup the engine
 engine = create_engine('sqlite:///receipts.db')
@@ -55,17 +43,7 @@ def save_receipt_to_db(receipt_data):
         category=receipt_data.category,
         currency=receipt_data.currency
     )
-    
-    # Add associated items
-    for item in receipt_data.items:
-        new_item = ItemDB(
-            item_name=item.item_name,
-            item_quantity=item.item_quantity,
-            item_price=item.item_price,
-            total_item_price=item.total_item_price
-        )
-        new_receipt.items.append(new_item)
-    
+        
     session.add(new_receipt)
     session.commit()
     session.close()
@@ -88,8 +66,7 @@ def bulk_insert_receipts_basic(receipt_data_list):
             amount_due=row.get('amount_due', 0.0),  # Default to 0.0 if not provided
             tax_amount=row.get('tax_amount', 0.0),  # Default to 0.0 if not provided
             currency=row.get('currency', 'INR'),  # Default to 'INR' if not provided
-            category=row.get('category', 'General'),
-            items=[]
+            category=row.get('category', 'General')
         ) 
         for row in receipt_data_list
     ]
@@ -111,15 +88,3 @@ def get_all_receipts_as_df():
     session.close()
     return pd.DataFrame(data)
 
-# def get_all_items_as_df():
-#     session = Session()
-#     # Fetch all records
-#     data = session.query(ItemDB).all()
-
-#     data = [object_as_dict(r) for r in data] 
-       
-#     # # Convert list of objects to a list of dictionaries
-#     # data = pd.DataFrame([vars(r) for r in data])
-    
-#     session.close()
-#     return pd.DataFrame(data)

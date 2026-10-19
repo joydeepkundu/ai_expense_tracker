@@ -1,72 +1,26 @@
-from urllib import response
-
 import streamlit as st
 from PIL import Image
 import base64
 from io import BytesIO
 import pandas as pd
 from matplotlib import pyplot as plt
-# from langchain.messages import HumanMessage
-# from langchain_google_genai import ChatGoogleGenerativeAI
-# from langchain.agents import create_agent
-# from pydantic import BaseModel, Field
 
-# from dotenv import load_dotenv
+st.set_page_config(page_title="Expense Tracker", page_icon="💰", layout="wide")
 
 from process_invoice import extract_receipt_data
 from db import get_all_receipts_as_df
 from db import save_receipt_to_db
-from db import get_all_items_as_df
+# from db import get_all_items_as_df
 from db import bulk_insert_receipts_basic
-
-# load_dotenv()
-
-# Encode an image as base64
-# def encode_image(image_path):
-#     with open(image_path, "rb") as image_file:
-#         return base64.b64encode(image_file.read()).decode('utf-8')
 
 def encode_image(image):
     buffered = BytesIO()
-    image.save(buffered, format=image.format)
+    fmt = image.format or "JPEG"
+    image.save(buffered, format=fmt)
     return base64.b64encode(buffered.getvalue()).decode('utf-8')
 
-# from typing import List
-
-# class ReceiptItem(BaseModel):
-#     item_name: str = Field(description="Name or description of the item")
-#     item_quantity: int = Field(description="Quantity of the item purchased")
-#     item_price: float = Field(description="Unit price of the item")
-#     total_item_price: float = Field(description="Total price calculated as quantity * price")
-
-# class ReceiptData(BaseModel):
-#     store_name: str = Field(description="Name of the store")
-#     store_location: str = Field(description="Full address of the store")
-#     store_phone: str = Field(description="Store phone number")
-#     purchase_date: str = Field(description="Date of the purchase")
-#     purchase_time: str = Field(description="Time of the purchase")
-#     payment_method: str = Field(description="Method of payment (e.g., Visa, Cash)")
-#     total_amount: float = Field(description="Final total amount paid")
-#     amount_due: float = Field(description="Amount due, usually 0.00 after payment")
-#     tax_amount: float = Field(description="Total tax amount included in the purchase")
-#     items: List[ReceiptItem] = Field(description="List of items purchased")
-    
-# llm = ChatGoogleGenerativeAI(model='gemini-3.1-flash-lite')
-# # llm = llm.bind_tools([web_search])
-
-# agent = create_agent(
-#     model= llm,
-#     # tools=[web_search],
-#     system_prompt="You are a helpful assistant that can answer questions and perform tasks based on user input.",
-#     # checkpointer=InMemorySaver()
-#     response_format=ReceiptData
-# )
-
-import streamlit as st
-from PIL import Image
 
 st.title("📊 Expense Tracker")
-st.set_page_config(page_title="Expense Tracker", page_icon="💰", layout="wide")
 
 st.write("Welcome to the Expense Tracker! Upload your receipts to extract and manage your expenses efficiently. You can also view your expense data and insights in the 'View Expense Data' tab.")
 
@@ -93,23 +47,7 @@ with upload_tab:
 
         # st.code(f"Base64: {encode_image(image)}")
         with st.spinner("Processing the image with the model..."):
-            # image_message = HumanMessage(
-            #     content=[
-            #         {"type": "text", "text": "Extract the information from this image like store, location, items purchased, date and time" },
-            #         {
-            #             "type": "image_url",
-            #             "image_url": {"url": f"data:image/jpeg;base64,{encode_image(image)}"} 
-            #         }
-            #     ]
-            # )
-
-            # multimodal_response = agent.invoke({
-            #     'messages' : [image_message]
-            # })
-            # # st.write(multimodal_response['messages'][-1].content)
-            
-            # # st.write(multimodal_response['structured_response'])
-            
+                        
             multimodal_response = extract_receipt_data(encode_image(image))
             
             if multimodal_response['structured_response']:
@@ -134,8 +72,7 @@ with upload_tab:
                     "Unit Price": item.item_price,
                     "Total Item Price": item.total_item_price
                 } for item in invoice_data.items])
-            #     for item in invoice_data.items:
-            #         st.write(f"- **{item.item_name}**: Quantity {item.item_quantity}, Unit Price ${item.item_price}, Total ${item.total_item_price}")
+            
             else:
                 st.write("No structured response received from the agent.")
 
@@ -148,7 +85,7 @@ with upload_tab:
                 else:
                     st.error("No structured data available to save.")     
 with upload_csv_tab:
-    st.info("Bulk upload functionality is coming soon! In the meantime, you can upload individual receipts using the 'Upload Receipt' tab.")
+    # st.info("Bulk upload functionality is coming soon! In the meantime, you can upload individual receipts using the 'Upload Receipt' tab.")
     uploaded_file_csv = st.file_uploader("Choose an CSV file", 
                                     type=["csv"])
     
@@ -168,7 +105,7 @@ with view_tab:
     if st.button("Load or Refresh Data"):
         # st.write("### All Expenses in Database")
         receipts_df = get_all_receipts_as_df()
-        items_df = get_all_items_as_df()
+        # items_df = get_all_items_as_df()
         if not receipts_df.empty:
             
             dashboard_tab, data_tab = st.tabs(["Dashboard", "Raw Data"])
